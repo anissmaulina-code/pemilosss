@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemilos - Pemilihan Ketua OSIS</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: linear-gradient(135deg, #ffc0cb 0%, #ffe4ee 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .container {
+      background: #fff;
+      max-width: 480px;
+      width: 100%;
+      margin: 40px auto;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.4);
+      padding: 2rem;
+      color: #363136;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #e91e63;
+    }
+    h1 {
+      margin-bottom: 0.5em;
+      font-size: 2rem;
+      letter-spacing: 2px;
+    }
+    .desc {
+      font-size: 1.1em;
+      text-align: center;
+      color: #ad1457;
+      margin-bottom: 1.3em;
+    }
+    form {
+      margin-top: 1.5em;
+    }
+    .calon {
+      margin-bottom: 1em;
+      padding: 1em;
+      border-radius: 12px;
+      background: #ffeef7;
+      box-shadow: 0 2px 7px 0 rgba(233, 30, 99, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 1em;
+      transition: border 0.2s;
+    }
+    .calon:hover {
+      border: 2px solid #e91e63;
+      background: #fff0fa;
+    }
+    .calon input[type="radio"] {
+      accent-color: #e91e63;
+      width: 1.3em;
+      height: 1.3em;
+    }
+    .profile {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-size: cover;
+      border: 2px solid #e91e63;
+      margin-right: 1em;
+    }
+    .calon-info {
+      flex: 1;
+    }
+    .calon-info b {
+      font-size: 1.1em;
+      color: #c2185b;
+    }
+    .calon-info p {
+      margin: 0.2em 0 0.1em 0;
+      font-size: 0.98em;
+      color: #6d2390;
+    }
+    button {
+      display: block;
+      background: #e91e63;
+      color: #fff;
+      border: none;
+      padding: 0.7em 1.8em;
+      border-radius: 10px;
+      font-size: 1em;
+      font-weight: bold;
+      margin: 1.5em auto;
+      cursor: pointer;
+      box-shadow: 0 4px 18px 0 rgba(233,30,99,0.18);
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #c2185b;
+    }
+    .result {
+      background: #ffe4ee;
+      border-radius: 12px;
+      padding: 1.3em;
+      text-align: center;
+      margin-top: 2em;
+      box-shadow: 0 2px 12px 0 rgba(233,30,99,0.07);
+      color: #e91e63;
+      font-size: 1.1em;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        max-width: 98vw;
+        padding: 1em;
+      }
+      .profile { width: 44px; height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Pemilos 2025</h1>
+    <div class="desc">
+      Pemilihan Ketua OSIS SMKN 1 Ampelgading<br>
+      Silakan pilih calon ketua yang menurutmu terbaik, kemudian klik tombol "Pilih"
+    </div>
+    <form id="pemilihanForm">
+      <div class="calon">
+        <input type="radio" id="calon1" name="calon" value="calon1">
+        <div class="profile" style="background-image:url('https://randomuser.me/api/portraits/women/48.jpg')"></div>
+        <div class="calon-info">
+          <b>Rina Amelia</b>
+          <p>Visi: Menciptakan OSIS yang aktif, inovatif, dan berwawasan global.<br>
+          Misi: Mengadakan program sosial, memperkuat komunikasi antar siswa, serta mendukung kegiatan akademik dan non-akademik.</p>
+        </div>
+      </div>
+      <div class="calon">
+        <input type="radio" id="calon2" name="calon" value="calon2">
+        <div class="profile" style="background-image:url('https://randomuser.me/api/portraits/men/50.jpg')"></div>
+        <div class="calon-info">
+          <b>Fahri Akbar</b>
+          <p>Visi: OSIS sebagai wadah pengembangan karakter dan prestasi.<br>
+          Misi: Meningkatkan motivasi siswa dalam lomba, memperluas kerjasama dengan organisasi lain, dan menjaga lingkungan sekolah.</p>
+        </div>
+      </div>
+      <div class="calon">
+        <input type="radio" id="calon3" name="calon" value="calon3">
+        <div class="profile" style="background-image:url('https://randomuser.me/api/portraits/women/65.jpg')"></div>
+        <div class="calon-info">
+          <b>Sarah Lestari</b>
+          <p>Visi: OSIS menjadi inspirasi bagi seluruh siswa.<br>
+          Misi: Mendorong kreativitas siswa melalui event, pelatihan leadership, serta mempererat kebersamaan di sekolah.</p>
+        </div>
+      </div>
+      <button type="submit">Pilih</button>
+    </form>
+    <div id="result" class="result" style="display:none;"></div>
+  </div>
+  <script>
+    document.getElementById('pemilihanForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const selected = document.querySelector('input[name="calon"]:checked');
+      const resultDiv = document.getElementById('result');
+      if(!selected) {
+        resultDiv.innerHTML = "Silakan pilih salah satu calon terlebih dahulu!";
+        resultDiv.style.display = 'block';
+        resultDiv.style.color = '#ad1457';
+        return;
+      }
+      let nama = '', visi = '', misi = '', foto = '';
+      if(selected.value === 'calon1') {
+        nama = 'Rina Amelia';
+        visi = 'Menciptakan OSIS yang aktif, inovatif, dan berwawasan global.';
+        misi = 'Mengadakan program sosial, memperkuat komunikasi antar siswa, serta mendukung kegiatan akademik dan non-akademik.';
+        foto = "https://randomuser.me/api/portraits/women/48.jpg";
+      }
+      else if(selected.value === 'calon2') {
+        nama = 'Fahri Akbar';
+        visi = 'OSIS sebagai wadah pengembangan karakter dan prestasi.';
+        misi = 'Meningkatkan motivasi siswa dalam lomba, memperluas kerjasama dengan organisasi lain, dan menjaga lingkungan sekolah.';
+        foto = "https://randomuser.me/api/portraits/men/50.jpg";
+      }
+      else if(selected.value === 'calon3') {
+        nama = 'Sarah Lestari';
+        visi = 'OSIS menjadi inspirasi bagi seluruh siswa.';
+        misi = 'Mendorong kreativitas siswa melalui event, pelatihan leadership, serta mempererat kebersamaan di sekolah.';
+        foto = "https://randomuser.me/api/portraits/women/65.jpg";
+      }
+      resultDiv.innerHTML = `
+        <h2>Terima Kasih telah memilih!</h2>
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <img src="${foto}" alt="Foto ${nama}" style="border-radius:50%;border:2px solid #e91e63;width:75px;height:75px;margin-bottom:0.7em;">
+          <b style="font-size:1.2em;color:#c2185b">${nama}</b>
+          <div style="margin-top:0.6em;text-align:left;">
+            <b>Visi:</b> ${visi}<br>
+            <b>Misi:</b> ${misi}
+          </div>
+        </div>
+        <div style="margin-top:1em;font-size:0.98em;color:#ad1457;">
+          Pilihanmu telah tercatat.<br>
+          Tetap semangat berpartisipasi dalam kegiatan sekolah!
+        </div>
+      `;
+      resultDiv.style.display = 'block';
+      resultDiv.style.color = "#e91e63";
+      // Optional: scroll to result
+      resultDiv.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
